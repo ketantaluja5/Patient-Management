@@ -30,4 +30,12 @@ public class GlobalExceptionHandler {
         errors.put("message","Email address already exists");
         return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(PatientNotFoundException.class)
+    public ResponseEntity<Map<String,String>> patientNoFoundException(PatientNotFoundException e){
+        log.warn("Patient not found {}", e.getMessage());
+        HashMap<String,String> errors = new HashMap<>();
+        errors.put("message","Patient not found");
+        return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
+    }
 }
