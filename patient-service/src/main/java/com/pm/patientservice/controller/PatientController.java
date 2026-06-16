@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.groups.Default;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,11 +21,14 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/patients")
-@RequiredArgsConstructor
 @Tag(name = "Patient", description = "API for  managing patients")
 public class PatientController {
 
     private final PatientService patientService;
+
+    public PatientController(PatientService patientService) {
+        this.patientService = patientService;
+    }
 
     @GetMapping("")
     @Operation(summary = "Get Patients")
